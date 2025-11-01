@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乐高拼搭课堂演示互动教学</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部区域 -->
+        <header class="header">
+            <h1 contenteditable="true">直升机搭建教学</h1>
+            <p contenteditable="true">学习空气动力学和飞行原理</p>
+            <div class="header-tags">
+                <span class="tag" contenteditable="true">难度：中等偏难</span>
+                <span class="tag" contenteditable="true">器材：机械传动</span>
+                <span class="tag" contenteditable="true">创新：螺旋桨设计</span>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 左侧栏：步骤导航 -->
+            <aside class="left-sidebar">
+                <div class="steps-nav" contenteditable="true">
+                    <h3>搭建步骤</h3>
+                    <ul>
+                        <li class="step-item active">
+                            <span class="step-number">1</span>
+                            <span class="step-name">机身框架</span>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <span class="step-name">螺旋桨系统</span>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <span class="step-name">尾翼安装</span>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">4</span>
+                            <span class="step-name">起落架设计</span>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">5</span>
+                            <span class="step-name">完成总装</span>
+                        </li>
+                    </ul>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 20%;"></div>
+                        </div>
+                        <div class="progress-text">开始</div>
+                    </div>
+                </div>
+
+                <div class="materials-list" contenteditable="true">
+                    <h3>材料清单</h3>
+                    <div class="single-material-display">
+                        <div class="material-main-image" onclick="openImageModal(materialsImage.src)">
+                            <img id="materials-image" src="https://via.placeholder.com/300x200?text=材料清单图片" alt="材料清单">
+                        </div>
+                        <div class="material-upload-container">
+                            <button id="upload-materials-image" class="upload-btn">
+                                <i class="fa fa-upload"></i> 上传材料清单图片
+                            </button>
+                            <input type="file" id="materials-image-input" accept="image/*" style="display: none;">
+                            <p class="upload-hint">点击图片可放大查看，点击按钮可上传新图片</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 中间栏：核心教学内容 -->
+            <section class="center-content">
+                <!-- 步骤1内容 -->
+                <div class="step-content active" id="step-1">
+                    <div class="step-header">
+                        <h2 contenteditable="true">步骤1: 机身框架</h2>
+                        <p contenteditable="true">搭建直升机的主体框架，确保结构强度和平衡</p>
+                        <div class="step-navigation">
+                            <button class="nav-btn prev-btn" disabled>上一步</button>
+                            <button class="nav-btn next-btn">下一步</button>
+                        </div>
+                    </div>
+
+                    <div class="step-images">
+                        <div class="main-image" contenteditable="true">
+                            <!-- 这里将通过JavaScript加载步骤图片 -->
+                            <div class="image-placeholder">步骤1图片</div>
+                        </div>
+                    </div>
+
+                    <div class="key-points" contenteditable="true">
+                        <h3>搭建要点</h3>
+                        <ul>
+                            <li>使用1×4×6的灰色积木搭建主体机身</li>
+                            <li>确保机身前后平衡，重心位于中部</li>
+                            <li>为动力系统预留安装空间</li>
+                        </ul>
+                    </div>
+
+                    <div class="scientific-principles" contenteditable="true">
+                        <h3>科学原理</h3>
+                        <p>直升机的机身设计需要考虑空气动力学和平衡原理。流线型的机身可以减少空气阻力，重心的合理分布确保飞行稳定性。机身框架的强度直接影响直升机的承载能力和安全性。</p>
+                    </div>
+
+                    <div class="interactive-exercise">
+                        <h3 contenteditable="true">互动练习</h3>
+                        <p contenteditable="true">思考问题：为什么直升机机身需要保持平衡？</p>
+                        <div class="options">
+                            <label><input type="radio" name="question-1" value="A"><span contenteditable="true">A. 为了美观</span></label>
+                            <label><input type="radio" name="question-1" value="B"><span contenteditable="true">B. 确保飞行稳定</span></label>
+                            <label><input type="radio" name="question-1" value="C"><span contenteditable="true">C. 减少材料使用</span></label>
+                            <label><input type="radio" name="question-1" value="D"><span contenteditable="true">D. 方便携带</span></label>
+                        </div>
+                        <button class="check-answer">检查答案</button>
+                    </div>
+                </div>
+
+                <!-- 步骤2内容 -->
+                <div class="step-content" id="step-2">
+                    <div class="step-header">
+                        <h2 contenteditable="true">步骤2: 螺旋桨系统</h2>
+                        <p contenteditable="true">安装主螺旋桨和动力系统，实现升力产生</p>
+                        <div class="step-navigation">
+                            <button class="nav-btn prev-btn">上一步</button>
+                            <button class="nav-btn next-btn">下一步</button>
+                        </div>
+                    </div>
+
+                    <div class="step-images">
+                        <div class="main-image">
+                            <div class="image-placeholder">步骤2图片</div>
+                        </div>
+                    </div>
+
+                    <div class="key-points" contenteditable="true">
+                        <h3>搭建要点</h3>
+                        <ul>
+                            <li>将动力马达安装在机身顶部中央</li>
+                            <li>通过轴连接器安装蓝色螺旋桨叶片</li>
+                            <li>确保螺旋桨可以自由旋转且平衡</li>
+                        </ul>
+                    </div>
+
+                    <div class="scientific-principles" contenteditable="true">
+                        <h3>科学原理</h3>
+                        <p>螺旋桨系统应用了伯努利原理。当螺旋桨旋转时，上方空气流速快、压强小，下方空气流速慢、压强大，形成向上的升力。螺旋桨的角度和形状直接影响升力的大小和效率。</p>
+                    </div>
+
+                    <div class="interactive-exercise">
+                        <h3 contenteditable="true">互动练习</h3>
+                        <p contenteditable="true">思考问题：直升机的升力是如何产生的？</p>
+                        <div class="options">
+                            <label><input type="radio" name="question-2" value="A"><span contenteditable="true">A. 螺旋桨向下推空气</span></label>
+                            <label><input type="radio" name="question-2" value="B"><span contenteditable="true">B. 利用伯努利原理</span></label>
+                            <label><input type="radio" name="question-2" value="C"><span contenteditable="true">C. 电池提供的电力</span></label>
+                            <label><input type="radio" name="question-2" value="D"><span contenteditable="true">D. 机身的重量</span></label>
+                        </div>
+                        <button class="check-answer">检查答案</button>
+                    </div>
+                </div>
+
+                <!-- 步骤3内容 -->
+                <div class="step-content" id="step-3">
+                    <div class="step-header">
+                        <h2 contenteditable="true">步骤3: 尾翼安装</h2>
+                        <p contenteditable="true">安装尾翼和尾桨，控制直升机的方向和平衡</p>
+                        <div class="step-navigation">
+                            <button class="nav-btn prev-btn">上一步</button>
+                            <button class="nav-btn next-btn">下一步</button>
+                        </div>
+                    </div>
+
+                    <div class="step-images">
+                        <div class="main-image">
+                            <div class="image-placeholder">步骤3图片</div>
+                        </div>
+                    </div>
+
+                    <div class="key-points" contenteditable="true">
+                        <h3>搭建要点</h3>
+                        <ul>
+                            <li>在机身后部安装红色尾翼组件</li>
+                            <li>调整尾翼角度以确保方向控制</li>
+                            <li>确保尾翼与机身连接牢固</li>
+                        </ul>
+                    </div>
+
+                    <div class="scientific-principles" contenteditable="true">
+                        <h3>科学原理</h3>
+                        <p>尾翼和尾桨应用了牛顿第三定律。主螺旋桨旋转会使机身产生反向旋转，尾桨产生的侧向推力可以抵消这种旋转，保持直升机稳定。尾翼还可以控制直升机的俯仰和偏航运动。</p>
+                    </div>
+
+                    <div class="interactive-exercise">
+                        <h3 contenteditable="true">互动练习</h3>
+                        <p contenteditable="true">思考问题：尾翼的主要作用是什么？</p>
+                        <div class="options">
+                            <label><input type="radio" name="question-3" value="A"><span contenteditable="true">A. 增加美观性</span></label>
+                            <label><input type="radio" name="question-3" value="B"><span contenteditable="true">B. 抵消主螺旋桨的反向扭矩</span></label>
+                            <label><input type="radio" name="question-3" value="C"><span contenteditable="true">C. 储存能量</span></label>
+                            <label><input type="radio" name="question-3" value="D"><span contenteditable="true">D. 减轻重量</span></label>
+                        </div>
+                        <button class="check-answer">检查答案</button>
+                    </div>
+                </div>
+
+                <!-- 步骤4内容 -->
+                <div class="step-content" id="step-4">
+                    <div class="step-header">
+                        <h2 contenteditable="true">步骤4: 起落架设计</h2>
+                        <p contenteditable="true">安装起落架，确保直升机平稳起降</p>
+                        <div class="step-navigation">
+                            <button class="nav-btn prev-btn">上一步</button>
+                            <button class="nav-btn next-btn">下一步</button>
+                        </div>
+                    </div>
+
+                    <div class="step-images">
+                        <div class="main-image">
+                            <div class="image-placeholder">步骤4图片</div>
+                        </div>
+                    </div>
+
+                    <div class="key-points" contenteditable="true">
+                        <h3>搭建要点</h3>
+                        <ul>
+                            <li>在机身底部安装前三点式起落架</li>
+                            <li>确保三个支撑点均匀分布</li>
+                            <li>添加缓冲设计以吸收着陆冲击力</li>
+                        </ul>
+                    </div>
+
+                    <div class="scientific-principles" contenteditable="true">
+                        <h3>科学原理</h3>
+                        <p>起落架设计应用了三点支撑的稳定性原理。三角形支撑结构能够在各种地形上保持稳定。缓冲设计则应用了能量吸收原理，可以减少着陆时的冲击力，保护直升机结构和内部组件。</p>
+                    </div>
+
+                    <div class="interactive-exercise">
+                        <h3 contenteditable="true">互动练习</h3>
+                        <p contenteditable="true">思考问题：为什么直升机使用三点式起落架？</p>
+                        <div class="options">
+                            <label><input type="radio" name="question-4" value="A"><span contenteditable="true">A. 节省材料</span></label>
+                            <label><input type="radio" name="question-4" value="B"><span contenteditable="true">B. 提高稳定性</span></label>
+                            <label><input type="radio" name="question-4" value="C"><span contenteditable="true">C. 看起来更酷</span></label>
+                            <label><input type="radio" name="question-4" value="D"><span contenteditable="true">D. 减少噪音</span></label>
+                        </div>
+                        <button class="check-answer">检查答案</button>
+                    </div>
+                </div>
+
+                <!-- 步骤5内容 -->
+                <div class="step-content" id="step-5">
+                    <div class="step-header">
+                        <h2 contenteditable="true">步骤5: 完成总装</h2>
+                        <p contenteditable="true">检查所有部件连接，进行功能测试</p>
+                        <div class="step-navigation">
+                            <button class="nav-btn prev-btn">上一步</button>
+                            <button class="nav-btn next-btn" disabled>下一步</button>
+                        </div>
+                    </div>
+
+                    <div class="step-images">
+                        <div class="main-image">
+                            <div class="image-placeholder">步骤5图片</div>
+                        </div>
+                    </div>
+
+                    <div class="key-points" contenteditable="true">
+                        <h3>搭建要点</h3>
+                        <ul>
+                            <li>检查所有螺旋桨和连接器是否牢固</li>
+                            <li>测试动力系统的运行状态</li>
+                            <li>进行最终的平衡调整</li>
+                        </ul>
+                    </div>
+
+                    <div class="scientific-principles" contenteditable="true">
+                        <h3>科学原理</h3>
+                        <p>完整的直升机系统综合应用了空气动力学、机械原理和控制理论。主螺旋桨产生升力（伯努利原理），尾桨控制方向（牛顿第三定律），机身设计考虑了重心和平衡，起落架提供了稳定的支撑。整个系统展示了如何将多个科学原理整合到一个功能完整的飞行器中。</p>
+                    </div>
+
+                    <div class="interactive-exercise">
+                        <h3 contenteditable="true">互动练习</h3>
+                        <p contenteditable="true">思考问题：直升机飞行需要哪些关键系统协同工作？</p>
+                        <div class="options">
+                            <label><input type="radio" name="question-5" value="A"><span contenteditable="true">A. 只需要主螺旋桨</span></label>
+                            <label><input type="radio" name="question-5" value="B"><span contenteditable="true">B. 只需要尾翼</span></label>
+                            <label><input type="radio" name="question-5" value="C"><span contenteditable="true">C. 螺旋桨、尾翼、机身和起落架协同工作</span></label>
+                            <label><input type="radio" name="question-5" value="D"><span contenteditable="true">D. 只需要动力系统</span></label>
+                        </div>
+                        <button class="check-answer">检查答案</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右侧栏：教师辅助工具 -->
+            <aside class="right-sidebar">
+                <div class="teacher-tips" contenteditable="true">
+                    <h3>教师提示</h3>
+                    <div class="tips-section">
+                        <h4>激励要点</h4>
+                        <ul>
+                            <li>表扬学生对空气动力学原理的理解</li>
+                            <li>鼓励创新设计不同类型的直升机</li>
+                            <li>强调团队合作解决问题</li>
+                        </ul>
+                    </div>
+                    <div class="tips-section">
+                        <h4>常见问题</h4>
+                        <ul>
+                            <li>螺旋桨旋转不平衡</li>
+                            <li>尾翼角度调整不当</li>
+                            <li>重心位置不正确</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="extension-activities" contenteditable="true">
+                    <h3>拓展活动</h3>
+                    <div class="activity-item">
+                        <h4>创意改进</h4>
+                        <p>设计双螺旋桨直升机或无人直升机</p>
+                    </div>
+                    <div class="activity-item">
+                        <h4>科学实验</h4>
+                        <p>测试不同螺旋桨角度对升力的影响</p>
+                    </div>
+                    <div class="activity-item">
+                        <h4>团队合作</h4>
+                        <p>小组合作设计救援直升机任务场景</p>
+                    </div>
+                </div>
+
+                <div class="timer">
+                    <h3>计时提醒</h3>
+                    <div class="timer-display">00:00</div>
+                    <div class="timer-controls">
+                        <button class="timer-btn start-timer">开始</button>
+                        <button class="timer-btn pause-timer">暂停</button>
+                        <button class="timer-btn reset-timer">重置</button>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- 轮盘式控制按钮 -->
+    <div class="control-wheel-container">
+        <div class="control-wheel">
+            <div class="wheel-center">
+                <button id="toggle-controls" class="control-btn center-btn">
+                    <i class="fa fa-cog"></i>
+                </button>
+            </div>
+            <div class="wheel-options">
+                <button id="toggle-edit" class="control-btn option-btn edit-mode-btn">
+                    <i class="fa fa-pencil"></i>
+                    <span>编辑模式</span>
+                </button>
+                <button id="save-content" class="control-btn option-btn save-btn">
+                    <i class="fa fa-save"></i>
+                    <span>保存</span>
+                </button>
+                <button id="upload-image" class="control-btn option-btn upload-btn">
+                    <i class="fa fa-upload"></i>
+                    <span>上传图片</span>
+                </button>
+                <input type="file" id="image-upload" accept="image/*" style="display: none;">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
