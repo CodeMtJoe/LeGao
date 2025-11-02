@@ -357,27 +357,12 @@ function toggleEditControls() {
     console.log('使用轮盘控制按钮代替展开控制');
 }
 
-// 保存内容（仅保存当前页面的修改）
+// 保存内容（保存所有页面的修改）
 function saveContent() {
-    // 获取当前页面的可编辑内容，而不是所有页面
-    const currentStepElement = document.getElementById(`step-${currentStep}`);
-    if (!currentStepElement) {
-        alert('无法找到当前步骤的内容');
-        return;
-    }
-    
-    // 只获取当前步骤中的可编辑元素
-    const editableElements = currentStepElement.querySelectorAll('[contenteditable="true"]');
-    const currentStepData = {};
-    
-    // 收集当前页面的数据
-    editableElements.forEach((element) => {
-        const id = element.id || element.className || `element-${Math.random().toString(36).substr(2, 9)}`;
-        currentStepData[id] = element.innerHTML;
-    });
+    // 获取所有可编辑元素，而不仅限于当前步骤
+    const editableElements = document.querySelectorAll('[contenteditable="true"]');
     
     // 创建或更新保存的数据结构
-    // 先获取现有数据
     let allContentData = {};
     const existingData = localStorage.getItem('legoClassroomContent');
     if (existingData) {
@@ -389,8 +374,47 @@ function saveContent() {
         }
     }
     
-    // 只更新当前步骤的数据部分
-    allContentData[`step-${currentStep}`] = currentStepData;
+    // 为每个步骤创建数据对象
+    // 先获取所有步骤元素
+    const stepElements = document.querySelectorAll('[id^="step-"]');
+    
+    // 确保每个步骤都有一个数据对象
+    stepElements.forEach(stepElement => {
+        const stepId = stepElement.id;
+        const stepNumber = stepId.split('-')[1];
+        
+        // 如果步骤数据对象不存在，则创建
+        if (!allContentData[stepId]) {
+            allContentData[stepId] = {};
+        }
+    });
+    
+    // 收集所有可编辑元素的数据
+    editableElements.forEach((element) => {
+        // 获取元素所属的步骤
+        let currentStepData;
+        let parent = element.closest('[id^="step-"]');
+        let stepId;
+        
+        // 如果元素在步骤内
+        if (parent) {
+            stepId = parent.id;
+            if (!allContentData[stepId]) {
+                allContentData[stepId] = {};
+            }
+            currentStepData = allContentData[stepId];
+        } else {
+            // 对于不在步骤内的元素（如页面标题等），将其保存在特殊的通用数据对象中
+            if (!allContentData['general-content']) {
+                allContentData['general-content'] = {};
+            }
+            currentStepData = allContentData['general-content'];
+        }
+        
+        // 为元素创建唯一标识符
+        const id = element.id || element.className || `element-${Math.random().toString(36).substr(2, 9)}`;
+        currentStepData[id] = element.innerHTML;
+    });
     
     // 保存回本地存储 - 移除格式化空格以减小数据大小
     try {
@@ -398,9 +422,9 @@ function saveContent() {
         
         // 显示成功提示
         if (typeof showNotification === 'function') {
-            showNotification(`步骤${currentStep}的修改已保存！`);
+            showNotification('所有页面的修改已保存！');
         } else {
-            alert(`步骤${currentStep}的修改已保存！`);
+            alert('所有页面的修改已保存！');
         }
     } catch (error) {
         console.error('保存数据失败:', error);
@@ -420,12 +444,17 @@ function saveContent() {
                 recentSteps[key] = allContentData[key];
             });
             
+            // 保留通用内容
+            if (allContentData['general-content']) {
+                recentSteps['general-content'] = allContentData['general-content'];
+            }
+            
             try {
                 localStorage.setItem('legoClassroomContent', JSON.stringify(recentSteps));
                 if (typeof showNotification === 'function') {
-                    showNotification(`存储空间不足，已清理旧数据，成功保存步骤${currentStep}的修改！`);
+                    showNotification('存储空间不足，已清理部分旧数据，成功保存所有修改！');
                 } else {
-                    alert(`存储空间不足，已清理旧数据，成功保存步骤${currentStep}的修改！`);
+                    alert('存储空间不足，已清理部分旧数据，成功保存所有修改！');
                 }
             } catch (retryError) {
                 // 如果清理后仍失败，显示更友好的错误提示
@@ -445,7 +474,7 @@ function saveContent() {
         }
     }
     
-    console.log(`已保存步骤${currentStep}的修改到本地存储`);
+    console.log('已保存所有页面的修改到本地存储');
     
     // 保存完成后退出编辑模式
     toggleEditMode();
@@ -505,30 +534,20 @@ function updateMaterialCount() {
     countElement.textContent = this.value;
 }
 
-// 从本地存储加载内容
+// 从本地存储加载内容（加载所有页面的内容）
 function loadSavedContent() {
     const savedContent = localStorage.getItem('legoClassroomContent');
     if (!savedContent) return;
     
-    // 获取当前步骤的元素
-    const currentStepElement = document.getElementById(`step-${currentStep}`);
-    if (!currentStepElement) {
-        console.error('无法找到当前步骤的元素');
-        return;
-    }
-    
     try {
         const allContentData = JSON.parse(savedContent);
         
-        // 获取当前步骤的数据
-        const currentStepData = allContentData[`step-${currentStep}`];
-        
         // 兼容旧数据格式
-        if (!currentStepData && typeof allContentData === 'object') {
+        if (typeof allContentData === 'object') {
             // 检查是否为旧格式（没有按步骤组织的数据）
             let isOldFormat = true;
             for (const key in allContentData) {
-                if (key.startsWith('step-')) {
+                if (key.startsWith('step-') || key === 'general-content') {
                     isOldFormat = false;
                     break;
                 }
@@ -546,25 +565,52 @@ function loadSavedContent() {
             }
         }
         
-        // 如果存在当前步骤的数据，应用它
-        if (currentStepData && typeof currentStepData === 'object') {
-            // 应用当前步骤的数据到页面元素
-            for (const id in currentStepData) {
+        // 加载通用内容（不在任何步骤内的元素）
+        if (allContentData['general-content'] && typeof allContentData['general-content'] === 'object') {
+            for (const id in allContentData['general-content']) {
                 // 先尝试通过ID查找元素
                 let element = document.getElementById(id);
                 
                 // 如果找不到，尝试通过类名查找（只取第一个匹配元素）
                 if (!element && !id.startsWith('step-') && !id.startsWith('element-')) {
-                    // 直接使用id作为类名查找
-                    element = currentStepElement.querySelector('.' + id);
+                    element = document.querySelector('.' + id);
                 }
                 
                 // 如果找到了元素，应用内容
                 if (element) {
-                    element.innerHTML = currentStepData[id];
+                    element.innerHTML = allContentData['general-content'][id];
                 }
             }
         }
+        
+        // 加载所有步骤的数据
+        for (const stepId in allContentData) {
+            // 跳过非步骤数据和通用内容
+            if (!stepId.startsWith('step-') || stepId === 'general-content') continue;
+            
+            const currentStepData = allContentData[stepId];
+            const currentStepElement = document.getElementById(stepId);
+            
+            if (currentStepData && typeof currentStepData === 'object' && currentStepElement) {
+                // 应用当前步骤的数据到页面元素
+                for (const id in currentStepData) {
+                    // 先尝试通过ID查找元素（限定在当前步骤内）
+                    let element = currentStepElement.querySelector(`#${id}`);
+                    
+                    // 如果找不到，尝试通过类名查找（只取第一个匹配元素，限定在当前步骤内）
+                    if (!element && !id.startsWith('step-') && !id.startsWith('element-')) {
+                        element = currentStepElement.querySelector('.' + id);
+                    }
+                    
+                    // 如果找到了元素，应用内容
+                    if (element) {
+                        element.innerHTML = currentStepData[id];
+                    }
+                }
+            }
+        }
+        
+        console.log('已加载所有保存的内容');
     } catch (error) {
         console.error('加载保存的内容失败:', error);
     }
@@ -989,11 +1035,43 @@ function exportCourseData() {
         images: {}
     };
     
-    // 获取可编辑内容
+    // 从localStorage获取所有保存的数据（优先使用本地存储的数据）
+    // 1. 获取通用内容
+    const generalContentData = localStorage.getItem('general-content');
+    if (generalContentData) {
+        try {
+            const generalContent = JSON.parse(generalContentData);
+            for (const key in generalContent) {
+                courseData.content[key] = generalContent[key];
+            }
+        } catch (error) {
+            console.warn('解析通用内容失败，将使用页面内容:', error);
+        }
+    }
+    
+    // 2. 获取各步骤内容
+    for (let i = 1; i <= totalSteps; i++) {
+        const stepData = localStorage.getItem(`step-${i}`);
+        if (stepData) {
+            try {
+                const stepContent = JSON.parse(stepData);
+                for (const key in stepContent) {
+                    courseData.content[key] = stepContent[key];
+                }
+            } catch (error) {
+                console.warn(`解析步骤${i}内容失败，将使用页面内容:`, error);
+            }
+        }
+    }
+    
+    // 如果localStorage数据不完整，从页面获取当前可编辑内容
     const editableElements = document.querySelectorAll('[contenteditable="true"]');
     editableElements.forEach((element, index) => {
-        const id = element.id || `element-${index}`;
-        courseData.content[id] = element.innerHTML;
+        const id = element.id || element.className.replace(/\s+/g, '-') || `element-${index}`;
+        // 只有当localStorage没有该元素数据时才从页面获取
+        if (!courseData.content[id]) {
+            courseData.content[id] = element.innerHTML;
+        }
     });
     
     // 获取所有步骤的图片
@@ -1010,8 +1088,8 @@ function exportCourseData() {
         courseData.images['materialsImage'] = materialsImageUrl;
     }
     
-    // 将数据转换为JSON字符串
-    const dataString = JSON.stringify(courseData, null, 2);
+    // 将数据转换为JSON字符串（移除格式化空格以减小文件大小）
+    const dataString = JSON.stringify(courseData);
     
     // 创建下载链接
     const blob = new Blob([dataString], { type: 'application/json' });
@@ -1048,15 +1126,75 @@ function importCourseData(event) {
             // 清空当前localStorage中的图片数据
             for (let i = 1; i <= totalSteps; i++) {
                 localStorage.removeItem(`step-${i}-image`);
+                // 清空步骤数据
+                localStorage.removeItem(`step-${i}`);
             }
             localStorage.removeItem('materialsImage');
+            // 清空通用内容
+            localStorage.removeItem('general-content');
             
-            // 导入内容
+            // 创建通用内容对象
+            const generalContent = {};
+            // 创建步骤内容对象
+            const stepContents = {};
+            
+            // 导入内容并分类存储
             for (const id in courseData.content) {
                 const element = document.getElementById(id);
                 if (element && element.hasAttribute('contenteditable')) {
+                    // 先更新页面元素
                     element.innerHTML = courseData.content[id];
+                    
+                    // 判断是步骤内容还是通用内容
+                    const stepMatch = id.match(/^step-(\d+)/);
+                    if (stepMatch) {
+                        // 是步骤相关内容
+                        const stepNum = stepMatch[1];
+                        if (!stepContents[stepNum]) {
+                            stepContents[stepNum] = {};
+                        }
+                        stepContents[stepNum][id] = courseData.content[id];
+                    } else {
+                        // 是通用内容
+                        generalContent[id] = courseData.content[id];
+                    }
+                } else {
+                    // 尝试通过类名查找元素
+                    const classElements = document.querySelectorAll(`.${id}`);
+                    if (classElements.length > 0) {
+                        classElements.forEach(el => {
+                            if (el.hasAttribute('contenteditable')) {
+                                el.innerHTML = courseData.content[id];
+                                
+                                // 尝试确定元素所属的步骤
+                                let stepId = null;
+                                let parent = el.closest('[id^="step-"]');
+                                if (parent) {
+                                    stepId = parent.id.split('-')[1];
+                                }
+                                
+                                if (stepId) {
+                                    if (!stepContents[stepId]) {
+                                        stepContents[stepId] = {};
+                                    }
+                                    stepContents[stepId][id] = courseData.content[id];
+                                } else {
+                                    generalContent[id] = courseData.content[id];
+                                }
+                            }
+                        });
+                    }
                 }
+            }
+            
+            // 保存通用内容到localStorage
+            if (Object.keys(generalContent).length > 0) {
+                localStorage.setItem('general-content', JSON.stringify(generalContent));
+            }
+            
+            // 保存各步骤内容到localStorage
+            for (const stepNum in stepContents) {
+                localStorage.setItem(`step-${stepNum}`, JSON.stringify(stepContents[stepNum]));
             }
             
             // 导入图片到本地存储
@@ -1073,8 +1211,11 @@ function importCourseData(event) {
                 materialsImage.src = materialsImageUrl;
             }
             
+            // 更新材料数量显示
+            updateMaterialCounts();
+            
             // 显示成功提示
-            showNotification('课程数据导入成功！页面内容已更新。');
+            showNotification('课程数据导入成功！页面内容已更新并保存。');
             
         } catch (error) {
             console.error('导入课程数据失败:', error);
